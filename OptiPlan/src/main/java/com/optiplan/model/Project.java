@@ -1,6 +1,5 @@
-package com.optiplan.model;
 
-import java.util.Objects;
+package com.optiplan.model;
 
 /**
  * Represents a project proposal that may be selected for funding.
@@ -12,16 +11,27 @@ public record Project(String id, String name, int cost, int benefit) {
 
     public Project {
         if (id == null || id.isBlank()) {
-            throw new IllegalArgumentException("Project ID must not be blank.");
+            throw new IllegalArgumentException(
+                "Project ID must not be blank."
+            );
         }
+
         if (name == null || name.isBlank()) {
-            throw new IllegalArgumentException("Project name must not be blank.");
+            throw new IllegalArgumentException(
+                "Project name must not be blank."
+            );
         }
+
         if (cost <= 0) {
-            throw new IllegalArgumentException("Project cost must be greater than zero.");
+            throw new IllegalArgumentException(
+                "Project cost must be greater than zero."
+            );
         }
+
         if (benefit < 0) {
-            throw new IllegalArgumentException("Project benefit must not be negative.");
+            throw new IllegalArgumentException(
+                "Project benefit must not be negative."
+            );
         }
 
         id = id.trim();
